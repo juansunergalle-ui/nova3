@@ -1,0 +1,281 @@
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║  🚀 NOVA CM - LISTA DE ARCHIVOS PARA ZAROZ CLOUD 🚀           ║
+║                                                                ║
+║              SISTEMA COMPLETO: Login + BD + Opiniones         ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+
+📦 ARCHIVOS NECESARIOS (9 TOTAL)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CARPETA: /home/usuario/novacm/
+
+┌─ ARCHIVOS PRINCIPALES ────────────────────────────┐
+│                                                   │
+│ 1. ✅ Dockerfile                                 │
+│    → Imagen Docker con PHP 8 + Apache            │
+│                                                   │
+│ 2. ✅ compose.yaml                               │
+│    → Orquestación: PHP + MySQL                   │
+│    ⚠️  CAMBIAR CONTRASEÑAS líneas 31, 32, 37    │
+│                                                   │
+│ 3. ✅ novacm-zone.conf                           │
+│    → Config Apache para tu dominio               │
+│                                                   │
+│ 4. ✅ .dockerignore                              │
+│    → Archivos a ignorar en imagen                │
+│                                                   │
+│ 5. ✅ src/index.php                              │
+│    → Tu aplicación completa                      │
+│    (login + registro + opiniones + BD)           │
+│                                                   │
+└───────────────────────────────────────────────────┘
+
+┌─ ARCHIVOS DE CONFIGURACIÓN ────────────────────────┐
+│                                                   │
+│ 6. ✅ .env.production                            │
+│    → Variables de entorno (contraseñas, etc)    │
+│                                                   │
+└───────────────────────────────────────────────────┘
+
+┌─ SCRIPTS ÚTILES ──────────────────────────────────┐
+│                                                   │
+│ 7. ✅ deploy.sh                                  │
+│    → Script automático de despliegue             │
+│    Uso: chmod +x deploy.sh && ./deploy.sh       │
+│                                                   │
+│ 8. ✅ backup.sh                                  │
+│    → Backup automático de la BD                  │
+│    Uso: chmod +x backup.sh && ./backup.sh       │
+│                                                   │
+│ 9. ✅ logs-monitor.sh                            │
+│    → Monitoreo en vivo de logs y recursos       │
+│    Uso: chmod +x logs-monitor.sh && ./logs...   │
+│                                                   │
+└───────────────────────────────────────────────────┘
+
+┌─ DOCUMENTACIÓN ────────────────────────────────────┐
+│                                                   │
+│ 📖 README_ZAROZ_CLOUD.md                        │
+│    → Guía completa paso a paso                   │
+│                                                   │
+│ 📖 GUÍA_INSTALACIÓN_FINAL.txt                   │
+│    → Resumen técnico y checklist                 │
+│                                                   │
+└───────────────────────────────────────────────────┘
+
+
+🔧 ESTRUCTURA EN ZAROZ CLOUD
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/home/usuario/novacm/
+│
+├── Dockerfile              (Imagen PHP 8 + Apache)
+├── compose.yaml            (Orquestación)
+├── novacm-zone.conf       (Config Apache)
+├── .dockerignore          (Archivos ignorar)
+├── .env.production        (Variables)
+│
+├── deploy.sh              (Deploy automático)
+├── backup.sh              (Backup BD)
+├── logs-monitor.sh        (Monitoreo)
+│
+└── src/
+    └── index.php          (Aplicación)
+
+
+⚡ INSTALACIÓN RÁPIDA (3 COMANDOS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# 1. Conectar SSH
+ssh usuario@servidor.mad.zaroz.cloud
+
+# 2. Descargar archivos a ~/novacm/
+
+# 3. Ejecutar
+cd ~/novacm
+chmod +x deploy.sh
+./deploy.sh
+
+# ¡Listo! Sitio online en 2 minutos
+
+
+🌐 ACCESO DESPUÉS DE INSTALAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📍 URL: https://novacm.zone.mad.zaroz.cloud/
+
+Funciones activas:
+  ✓ Crear cuenta (username + email + password)
+  ✓ Iniciar sesión (login seguro)
+  ✓ Dejar opiniones (guardar en BD)
+  ✓ Ver opiniones (últimas 20, ordenadas por fecha)
+  ✓ Cerrar sesión
+
+
+⚠️  ANTES DE INSTALAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. CAMBIAR CONTRASEÑAS en compose.yaml:
+   
+   Línea 31:  MYSQL_ROOT_PASSWORD: <TU_PASSWORD_RAÍZ>
+   Línea 32:  MYSQL_DATABASE: novacm
+   Línea 37:  MYSQL_PASSWORD: <TU_PASSWORD_APP>
+
+2. Recomendación:
+   Usa contraseñas fuertes:
+   - Mínimo 16 caracteres
+   - Mayúsculas + minúsculas + números + símbolos
+   - Ejemplo: Abc123!@#XyZ789$%^
+
+
+📊 QUÉ SE INSTALA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Contenedor 1: novacm-server
+  • PHP 8.5
+  • Apache 2
+  • Drivers MySQL
+  • Tu aplicación (index.php)
+  • Acceso: puerto 80/443
+
+Contenedor 2: novacm-db
+  • MySQL 8.0
+  • Base de datos automática
+  • 2 tablas (users, opinions)
+  • Datos persistentes
+  • Acceso: puerto 3306
+
+
+🔐 BASE DE DATOS AUTOMATIZADA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tabla: users
+  - id (PK, auto)
+  - username (único)
+  - email (único)
+  - password (hash bcrypt)
+  - created_at (timestamp)
+
+Tabla: opinions
+  - id (PK, auto)
+  - user_id (FK → users)
+  - opinion (texto)
+  - created_at (timestamp)
+
+
+💾 BACKUP Y MANTENIMIENTO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Backup automático:
+  ./backup.sh
+  → Genera: backups/backup_YYYYMMDD_HHMMSS.sql
+  → Mantiene últimos 7 días
+
+Restaurar desde backup:
+  docker exec -i novacm-db mysql -u novacm_user -p novacm < backup.sql
+
+Ver estado en vivo:
+  ./logs-monitor.sh
+  → CPU, memoria, logs, estado contenedores
+
+
+📞 COMANDOS ÚTILES (SSH Zaroz Cloud)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Ver contenedores
+docker ps
+
+# Ver logs en vivo
+docker compose logs -f
+
+# Reiniciar
+docker compose restart
+
+# Detener
+docker compose stop
+
+# Reanudar
+docker compose start
+
+# Apagar (SIN perder datos)
+docker compose down
+
+# Ver usuarios en BD
+docker exec -it novacm-db mysql -u novacm_user -p novacm
+mysql> SELECT * FROM users;
+
+# Ver opiniones
+docker exec -it novacm-db mysql -u novacm_user -p novacm -e "SELECT * FROM opinions;"
+
+
+❌ TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problema: "Port already in use"
+Solución: Cambiar puerto en compose.yaml línea 23 (ej: 8080:80)
+
+Problema: "Cannot connect to MySQL"
+Solución: docker compose restart db
+
+Problema: "Sitio no accesible"
+Solución: 1. Ver DNS
+         2. Ver firewall Zaroz Cloud
+         3. docker compose logs
+
+Problema: "Sin espacio en disco"
+Solución: docker system prune -a
+
+
+✅ CHECKLIST ANTES DE PRODUCCIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+□ SSH funciona
+□ Carpeta ~/novacm/ creada
+□ 9 archivos descargados
+□ Contraseñas cambiadas en compose.yaml
+□ Scripts tienen permisos (chmod +x)
+□ deploy.sh ejecutado sin errores
+□ docker ps muestra 2 contenedores
+□ Sitio accesible en navegador
+□ Registro funciona
+□ Login funciona
+□ Opiniones se guardan
+□ Primer backup realizado
+
+
+📖 DOCUMENTACIÓN INCLUIDA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ README_ZAROZ_CLOUD.md
+  → Guía completa con ejemplos
+
+✓ GUÍA_INSTALACIÓN_FINAL.txt
+  → Técnico y operativo
+
+
+🎉 RESULTADO FINAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Sitio web ONLINE con dominio personalizado
+✅ Login y registro de usuarios funcional
+✅ Base de datos MySQL con datos persistentes
+✅ Sistema de opiniones activo y funcional
+✅ Sesiones seguras de usuario
+✅ Backups automáticos
+✅ Monitoreo en vivo
+✅ 100% containerizado con Docker
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Creado para: Juan - Nova CM
+Hosting: Zaroz Cloud (Madrid)
+Dominio: novacm.zone.mad.zaroz.cloud
+Stack: Docker + PHP 8 + Apache + MySQL 8
+
+¡LISTO PARA PRODUCCIÓN! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

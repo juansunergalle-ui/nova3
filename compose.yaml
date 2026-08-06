@@ -1,0 +1,49 @@
+services:
+  server:
+    build:
+      context: .
+    container_name: novacm-server
+    ports:
+      - "80:80"
+    restart: always
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: novacm
+      DB_USER: novacm_user
+      DB_PASSWORD: novacm_pass
+    depends_on:
+      - db
+    networks:
+      - novacm-network
+    volumes:
+      - ./src:/var/www/html
+
+  db:
+    image: mysql:8.0
+    container_name: novacm-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pass_secure
+      MYSQL_DATABASE: novacm
+      MYSQL_USER: novacm_user
+      MYSQL_PASSWORD: novacm_pass
+    ports:
+      - "3306:3306"
+    networks:
+      - novacm-network
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  novacm-network:
+    driver: bridge
+
+volumes:
+  db_data:
+    driver: local

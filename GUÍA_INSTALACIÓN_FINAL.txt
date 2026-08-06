@@ -1,0 +1,247 @@
+# GUÍA DE DESPLIEGUE FINAL PARA ZAROZ CLOUD
+# Nova CM - Sistema de Login + Opiniones + BD MySQL
+
+## 📦 ARCHIVOS A DESCARGAR / COPIAR
+
+Necesitas exactamente estos 9 archivos en la carpeta `/home/usuario/novacm/`:
+
+1. **Dockerfile** - Construcción de imagen (PHP 8 + Apache + MySQL drivers)
+2. **compose.yaml** - Orquestación de contenedores (PHP + MySQL)
+3. **novacm-zone.conf** - Configuración Apache para tu dominio
+4. **.dockerignore** - Archivos a ignorar en la imagen
+5. **src/index.php** - Tu aplicación (login + opiniones + BD)
+6. **.env.production** - Variables de entorno (CAMBIAR CONTRASEÑAS)
+7. **deploy.sh** - Script automático de despliegue
+8. **backup.sh** - Script de backup de BD
+9. **logs-monitor.sh** - Script de monitoreo de logs
+
+## 🚀 INSTALACIÓN (5 MINUTOS)
+
+### 1. Conectarse al servidor Zaroz Cloud
+```bash
+ssh usuario@servidor.mad.zaroz.cloud
+```
+
+### 2. Crear carpeta y descargar archivos
+```bash
+mkdir -p ~/novacm
+cd ~/novacm
+
+# Copiar todos los 9 archivos aquí
+# Via SFTP, SCP, o panel web de Zaroz Cloud
+```
+
+### 3. CRÍTICO: Cambiar contraseñas en compose.yaml
+```bash
+nano compose.yaml
+```
+
+Buscar y cambiar líneas 31-32 y 37:
+```yaml
+MYSQL_ROOT_PASSWORD: TuContraseñaRaíz123456!@#$%
+MYSQL_PASSWORD: TuContraseñaApp789!@#$%^&
+```
+
+Guardar: `Ctrl+O` → `Enter` → `Ctrl+X`
+
+### 4. Hacer ejecutables los scripts
+```bash
+chmod +x deploy.sh backup.sh logs-monitor.sh
+```
+
+### 5. Desplegar automáticamente
+```bash
+./deploy.sh
+```
+
+Esto hará:
+✅ Verifica archivos necesarios
+✅ Detiene contenedores anteriores
+✅ Construye imagen Docker
+✅ Inicia contenedores
+✅ Verifica que todo funcione
+
+## 🌐 ACCESO
+
+Una vez desplegar, tu sitio estará en:
+
+**https://novacm.zone.mad.zaroz.cloud/**
+
+## ✨ FUNCIONALIDADES
+
+### Sistema de Login:
+- Crear cuenta nueva (username, email, password)
+- Iniciar sesión con validación
+- Sesiones persistentes
+- Cerrar sesión
+
+### Gestión de Opiniones:
+- Solo usuarios logueados pueden comentar
+- Las opiniones se guardan en BD MySQL
+- Se muestran las últimas 20 ordenadas por fecha
+- Nombre de usuario + fecha + opinión
+
+### Base de Datos:
+- MySQL 8.0 automático
+- Tablas creadas automáticamente
+- Datos persistentes en volumen Docker
+- Contraseñas hasheadas con bcrypt
+
+## 🛠️ COMANDOS OPERATIVOS
+
+### Ver que está corriendo
+```bash
+docker ps
+docker compose ps
+```
+
+### Ver logs en vivo
+```bash
+docker compose logs -f server       # PHP/Apache
+docker compose logs -f db           # MySQL
+docker compose logs -f              # Todo
+```
+
+### Ejecutar backup
+```bash
+./backup.sh
+# Genera: backups/backup_YYYYMMDD_HHMMSS.sql
+```
+
+### Monitorear en vivo
+```bash
+./logs-monitor.sh
+# Muestra estado, CPU, memoria, últimos logs
+```
+
+### Reiniciar servicios
+```bash
+docker compose restart
+```
+
+### Detener sin perder datos
+```bash
+docker compose stop
+docker compose start  # Para reanudar
+```
+
+### Ver usuarios en BD
+```bash
+docker exec -it novacm-db mysql -u novacm_user -p novacm
+# Contraseña: la que pusiste en compose.yaml
+# SELECT * FROM users;
+```
+
+### Ver opiniones guardadas
+```bash
+docker exec -it novacm-db mysql -u novacm_user -p novacm -e "SELECT u.username, o.opinion, o.created_at FROM opinions o JOIN users u ON o.user_id = u.id;"
+```
+
+## 📊 ESTRUCTURA DE BD
+
+### Tabla: users
+```
+id          - INT, PRIMARY KEY, AUTO_INCREMENT
+username    - VARCHAR(50), UNIQUE
+email       - VARCHAR(100), UNIQUE
+password    - VARCHAR(255), hash bcrypt
+created_at  - TIMESTAMP, DEFAULT CURRENT_TIMESTAMP
+```
+
+### Tabla: opinions
+```
+id          - INT, PRIMARY KEY, AUTO_INCREMENT
+user_id     - INT, FOREIGN KEY → users.id
+opinion     - TEXT
+created_at  - TIMESTAMP, DEFAULT CURRENT_TIMESTAMP
+```
+
+## 🔒 SEGURIDAD IMPLEMENTADA
+
+✅ Contraseñas con hash bcrypt (NO plaintext)
+✅ SQL Injection prevention (prepared statements)
+✅ XSS prevention (HTML escaping)
+✅ Sesiones seguras
+✅ HTTPS automático en Zaroz Cloud
+
+## ⚠️ IMPORTANTE ANTES DE PRODUCCIÓN
+
+- [ ] Cambiar contraseñas en compose.yaml
+- [ ] Hacer backup inicial antes de desplegar
+- [ ] Probar login/registro en navegador
+- [ ] Verificar que las opiniones se guardan en BD
+- [ ] Configurar SSL/TLS en Zaroz Cloud
+- [ ] Configurar backups automáticos periódicos
+- [ ] Monitorear logs regularmente
+- [ ] Mantener Docker actualizado
+
+## 🐛 SI ALGO FALLA
+
+### "Connection refused - Cannot connect to DB"
+```bash
+docker compose restart db
+docker compose logs db
+```
+
+### "Port 80 already in use"
+Cambiar en compose.yaml puerto a 8080, 8888, etc.
+
+### "Website not accessible"
+1. Verificar DNS
+2. Ver firewall de Zaroz Cloud
+3. Revisar logs: `docker compose logs`
+4. Reiniciar: `docker compose restart`
+
+### "Out of disk space"
+```bash
+docker system prune -a
+# Elimina imágenes/contenedores no usados
+```
+
+### "MySQL won't start"
+```bash
+docker compose down -v  # Elimina volumen
+docker compose up -d    # Recrea (PERDERÁ DATOS!)
+# Restaurar desde backup después
+```
+
+## 📞 SOPORTE
+
+- Docker: https://docs.docker.com/
+- MySQL: https://dev.mysql.com/doc/
+- PHP: https://www.php.net/manual/
+- Apache: https://httpd.apache.org/
+- Zaroz Cloud: support@zaroz.cloud
+
+## ✅ CHECKLIST FINAL
+
+- [ ] SSH conecta correctamente
+- [ ] Carpeta ~/novacm/ creada
+- [ ] 9 archivos descargados correctamente
+- [ ] Contraseñas cambiadas en compose.yaml
+- [ ] Scripts tienen permisos ejecutables
+- [ ] deploy.sh ejecutado sin errores
+- [ ] `docker ps` muestra 2 contenedores running
+- [ ] Sitio accesible en novacm.zone.mad.zaroz.cloud
+- [ ] Registro funciona
+- [ ] Login funciona
+- [ ] Opiniones se guardan en BD
+- [ ] Primer backup realizado
+
+## 🎉 ÉXITO
+
+Si todo está en verde, tu sitio está ONLINE con:
+- ✅ Login y registro funcional
+- ✅ Opiniones guardadas en BD
+- ✅ Sesiones de usuario activas
+- ✅ MySQL persistente
+- ✅ Dominio personalizado
+
+**¡Felicidades! Tu Nova CM está en producción!** 🚀
+
+---
+
+**Creado para:** Juan - Nova CM  
+**Hosting:** Zaroz Cloud (Madrid)  
+**Dominio:** novacm.zone.mad.zaroz.cloud  
+**Stack:** Docker + PHP 8 + Apache + MySQL 8
